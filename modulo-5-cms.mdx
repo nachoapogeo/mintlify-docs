@@ -1,0 +1,177 @@
+---
+title: "Módulo 5: Gestión de Contenidos (CMS)"
+description: "Manual completo para gestionar socios, experiencias, blog y mediateca"
+---
+
+# Módulo 5: Gestión de Contenidos (CMS) - Manual Avanzado
+
+El CMS de Webflow es una base de datos relacional potente. No es solo una lista de noticias; es un ecosistema donde los Socios, las Experiencias y la Mediateca están interconectados. Este manual detalla el procedimiento exacto para gestionar cada tipo de contenido.
+
+## 5.1 Conceptos Transversales
+
+### Estados de Publicación
+
+Cada ítem del CMS puede tener tres estados:
+
+1. **Staged (Borrador listo):** El contenido está guardado y listo, pero no se verá hasta que publique el sitio completo. Es el estado por defecto al pulsar "Create".
+2. **Scheduled (Programado):** Puede configurar una fecha y hora futura para que el ítem se publique automáticamente. Útil para notas de prensa embargadas.
+3. **Draft (Borrador de trabajo):** El ítem está incompleto. No se publicará nunca, incluso si se publica la web.
+
+### Editor de Texto Enriquecido (Rich Text)
+
+El campo `Descripcion` o `Cuerpo` no es texto plano. Es un editor completo:
+
+- **Menú Flotante:** Seleccione cualquier texto para ponerlo en **Negrita**, *Cursiva* o crear un Enlace.
+- **Menú "+":** Al hacer clic en una línea vacía, aparece un `+` a la izquierda. Úselo para:
+  - Insertar **Imágenes** (entre párrafos).
+  - Incrustar **Vídeos** (YouTube/Vimeo).
+  - Crear **Listas** (Bullets/Numeración).
+- **Jerarquía de Títulos:** Use `H2` para los subtítulos principales y `H3` para secciones dentro de ellos. Esto es vital para el SEO y la legibilidad.
+
+<Warning>
+**Nunca use H1 dentro de un artículo** (el H1 ya es el título de la página).
+</Warning>
+
+---
+
+## 5.2 Gestión de Socios (`Socios`)
+
+Esta es la colección principal. Un error aquí afecta a los filtros de toda la web.
+
+### Campos Críticos
+
+#### Name
+Nombre oficial del socio.
+
+#### Slug
+Se genera automáticamente.
+
+<Warning>
+**ATENCIÓN:** Si cambia el slug de un socio ya publicado, romperá cualquier enlace externo (Google, RRSS) que apunte a él. Si debe cambiarlo, configure una redirección 301 en Site Settings.
+</Warning>
+
+#### Categorias (Option)
+Este campo alimenta el sistema de filtrado.
+
+- **Opciones:** Hoteles, Agencias, Enogastronomía, Compras, Transporte, Arte.
+- **Regla:** Un socio debe tener al menos una categoría principal.
+
+#### Destacado (Switch)
+- **Función:** Muestra al socio en el carrusel de la Home.
+- **Límite:** El diseño soporta un máximo de 6-8 tarjetas. Si destaca 20, el diseño podría romperse o ralentizar la carga. Revise y desmarque socios antiguos antes de destacar nuevos.
+
+#### Logo
+Formato SVG o PNG transparente obligatorio. Fondo blanco o negro queda prohibido visualmente.
+
+#### Galeria (Multi-Image)
+Suba entre 3 y 5 fotos de alta calidad. Estas alimentan el slider en la ficha del socio.
+
+---
+
+## 5.3 Gestión de Experiencias (`Experiencias`)
+
+Las experiencias no "flotan" en el vacío; pertenecen a un socio.
+
+### Vinculación (Reference Field)
+
+El campo **`Socio`** es un buscador. Escriba el nombre del socio (ej: "Ritz") y selecciónelo.
+
+<Info>
+**Consecuencia:** Al hacer esto, la experiencia aparecerá automáticamente en la sección "Experiencias de este Socio" dentro de la ficha del Partner, y el logo del Partner aparecerá en la ficha de la Experiencia.
+</Info>
+
+### Campos de Detalle
+
+- **Sectores:** Similar a categorías, ayuda al usuario a filtrar (ej: "Gastronomía").
+- **Ubicación / Itinerario:** Campos de texto enriquecido. Aproveche para dar formato a la dirección o los pasos de la actividad.
+- **Switches (Incluye Guía / Grupo Privado):** Activan iconos visuales en la tarjeta de la experiencia. Úselos para destacar atributos de venta rápida.
+- **Fechas (Inicio/Fin):** Si es una experiencia permanente, puede dejar estos campos vacíos o poner fechas lejanas. Si es un evento puntual, son obligatorios para que el usuario sepa la vigencia.
+
+---
+
+## 5.4 Gestión del Blog (`Blogs`)
+
+Herramienta de comunicación corporativa.
+
+### Campos Principales
+
+- **Fecha artículo:** No es la fecha de creación, es la fecha que *aparece* al lector. Puede poner una fecha pasada para migrar noticias antiguas.
+- **Portada:** Imagen obligatoria. Se usa en la tarjeta del listado y como cabecera del artículo.
+
+### SEO (Meta Title/Description)
+
+- **Title:** Máx 60 caracteres. Debe incluir palabras clave.
+- **Description:** Máx 160 caracteres. Un resumen atractivo para incitar al clic en Google.
+
+---
+
+## 5.5 Mediateca y Documentos (`Mediatecas`)
+
+Repositorio de recursos para prensa o usuarios.
+
+- **Tipo de Recurso:** Puede ser una galería de fotos o un documento.
+- **Link descarga:**
+  - Si es un PDF: Suba el PDF a `Assets`, copie el enlace y péguelo aquí.
+  - Si es un Drive/Dropbox: Pegue el enlace público directo.
+- **Imagenes (Multi-Image):** Si rellena esto, se mostrará como una galería visual en la página. Ideal para "Press Kits" de fotos.
+
+---
+
+## 5.6 Apariciones en Medios (`Apariciones en medios`)
+
+Recopilatorio simple de impactos de prensa (Clipping).
+
+- **Name:** Titular de la noticia o nombre del medio (ej: *"Madrid Unique en la revista Vogue"*).
+- **Fecha de medio:** Cuándo se publicó. Ordena la lista cronológicamente.
+- **Link a noticia:** URL externa a la fuente. Al hacer clic en la tarjeta, el usuario saldrá de la web hacia ese enlace.
+
+---
+
+## 5.7 Gestión de Newsletter (`Suscriptores Newsletter`)
+
+La colección de Newsletter captura automáticamente los emails de los usuarios que se suscriben a través del formulario de la web.
+
+### Acceso a los Datos
+
+1. Vaya a **CMS Collections** → `Newsletter` o `Suscriptores`.
+2. Verá una lista de todos los emails recopilados con su fecha de suscripción.
+
+### Exportar la Base de Datos
+
+1. En la vista de la colección, busque el icono de **tres puntos** (⋮) en la esquina superior derecha.
+2. Seleccione **Export Collection**.
+3. Webflow generará un archivo **CSV** con todos los datos.
+4. Este CSV puede importarse directamente a Mailchimp, SendGrid o cualquier plataforma de email marketing.
+
+### Campos de la Colección
+
+- **Email:** Dirección de correo del suscriptor (campo obligatorio).
+- **Fecha de suscripción:** Timestamp automático.
+- **Opt-in Source:** De dónde proviene (formulario Home, Blog, etc.).
+
+<Warning>
+**⚠️ GDPR y Privacidad:**
+- Estos datos están protegidos por la política de privacidad.
+- Solo use estos emails para comunicaciones autorizadas (newsletter oficial).
+- Los usuarios pueden solicitar ser eliminados de la lista en cualquier momento.
+</Warning>
+
+### Limpieza de Base de Datos
+
+- Revise periódicamente la lista para eliminar emails duplicados o con errores tipográficos.
+- Puede eliminar items individualmente o marcarlos como "Unsubscribed" si implementa ese campo.
+
+---
+
+## 5.8 Flujo de Revisión Recomendado
+
+Antes de publicar cambios masivos en el CMS:
+
+1. Guarde los ítems como **Staged**.
+2. Publique solo en el dominio **Staging** (`.webflow.io`).
+3. Navegue a la página de listado (ej: `/socios`) y verifique:
+   - ¿Se ve bien la tarjeta? (La foto no está cortada, el texto no es demasiado largo).
+   - ¿Funcionan los filtros? (El socio aparece en su categoría).
+   - Entre en la ficha: ¿Funcionan los enlaces de redes sociales?
+4. Si todo está correcto, publique en **Producción**.
+

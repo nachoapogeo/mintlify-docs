@@ -1,0 +1,599 @@
+---
+title: "Módulo 4: Arquitectura de Diseño (The System)"
+description: "Guía completa del sistema de diseño: variables, clases, componentes y nomenclatura"
+---
+
+# Módulo 4: Arquitectura de Diseño ("The System")
+
+El proyecto **Madrid Unique Destination** no es un sitio construido "página por página", sino un **sistema de diseño coherente** con reglas estructurales. Comprender este sistema es la clave para mantener la consistencia visual y evitar errores que rompan el diseño en toda la web.
+
+## 4.1 Filosofía del Sistema
+
+### ¿Por Qué un Sistema de Diseño?
+
+Un sistema de diseño garantiza:
+
+1. **Coherencia Visual:** Todos los botones, textos y espacios son consistentes
+2. **Escalabilidad:** Añadir nuevas páginas es rápido porque se reutilizan componentes
+3. **Mantenimiento Simplificado:** Cambiar un valor global actualiza todo el sitio
+4. **Colaboración:** Múltiples personas pueden trabajar sin desincronizar el diseño
+
+<Info>
+**Metáfora útil:** Piense en el sistema de diseño como un "kit de construcción" con piezas predefinidas (botones, cards, secciones) que se ensamblan para crear páginas. No fabrica las piezas cada vez; las reutiliza.
+</Info>
+
+### Componentes del Sistema
+
+El sistema de Madrid Unique se compone de cuatro pilares:
+
+1. **Variables Globales** (Colores, Tipografía, Espacios)
+2. **Clases y Nomenclatura** (Base Classes, Utility Classes, Combo Classes)
+3. **Componentes Reutilizables** (Header, Footer, Cards, CTAs, Forms)
+4. **Sistema de Grid Único** (12 columnas + flexbox utilities)
+
+## 4.2 Variables Globales: El Corazón del Sistema
+
+Las **variables** son valores reutilizables que controlan colores, tamaños de fuente, espaciados y más. Al cambiar una variable, el cambio se propaga automáticamente por todo el sitio.
+
+### 4.2.1 Variables de Color
+
+Las variables de color siguen una nomenclatura jerárquica:
+
+#### Colores Primarios (Brand Colors)
+
+- `Color/Primary/Gold` → `#B89230` - Acento principal (dorado)
+- `Color/Primary/Beige` → `#CBBFA9` - Acento secundario
+
+#### Colores Neutrales
+
+- `Color/Neutrals/Neutral-Dark` → `#0B0B0B` - Negro principal
+- `Color/Neutrals/Neutral-Medium` → `#636363` - Gris medio
+- `Color/Neutrals/Neutral-Light` → `#F8F6F2` - Beige claro
+- `Color/Neutrals/White` → `#FFFFFF` - Blanco puro
+
+#### Colores Semánticos
+
+- `Color/Success/Green` → Verde para éxito
+- `Color/Error/Red` → Rojo para error
+- `Color/Warning/Yellow` → Amarillo para advertencia
+
+<Warning>
+**NUNCA** use códigos hex directos (ej: `#B89230`). **SIEMPRE** use la variable correspondiente. Esto asegura que el color se actualice globalmente si cambia.
+</Warning>
+
+### 4.2.2 Variables de Tipografía
+
+#### Familias Tipográficas
+
+- `Font/Primary` → `Generalsans Variable` (Headings y CTA)
+- `Font/Body` → `Arial, sans-serif` (Texto de cuerpo)
+
+#### Escala de Tamaño Tipográfico
+
+Las variables de tamaño siguen una escala proporcional:
+
+| Variable | Tamaño | Uso |
+|----------|--------|-----|
+| `Type/H1` | 4rem (64px) | Títulos principales |
+| `Type/H2` | 3rem (48px) | Títulos de sección |
+| `Type/H3` | 2.5rem (40px) | Subtítulos grandes |
+| `Type/H4` | 2rem (32px) | Subtítulos medianos |
+| `Type/H5` | 1.5rem (24px) | Subtítulos pequeños |
+| `Type/H6` | 1.25rem (20px) | Subtítulos mínimos |
+| `Type/Body-Large` | 1.125rem (18px) | Párrafos destacados |
+| `Type/Body` | 1rem (16px) | Párrafos normales |
+| `Type/Body-Small` | 0.875rem (14px) | Notas y pie de foto |
+
+<Check>
+Las variables de tamaño ya incluyen ajustes responsive automáticos. Por ejemplo, `H1` es 4rem en desktop, 3rem en tablet, y 2.5rem en mobile.
+</Check>
+
+### 4.2.3 Variables de Espaciado
+
+El espaciado sigue una escala de 8px (0.5rem):
+
+| Variable | Valor | Uso Común |
+|----------|-------|-----------|
+| `Space/XXS` | 0.25rem (4px) | Espacios mínimos |
+| `Space/XS` | 0.5rem (8px) | Espacios pequeños |
+| `Space/S` | 1rem (16px) | Espacios estándar |
+| `Space/M` | 1.5rem (24px) | Espacios medianos |
+| `Space/L` | 2rem (32px) | Espacios grandes |
+| `Space/XL` | 3rem (48px) | Espacios extra grandes |
+| `Space/XXL` | 4rem (64px) | Espacios de sección |
+
+<Tip>
+Use siempre estas variables para margins, paddings y gaps. Esto mantiene la armonía espacial del sistema.
+</Tip>
+
+### 4.2.4 Cómo Usar Variables en el Designer
+
+<Steps>
+  <Step title="Seleccionar propiedad">
+    Seleccione el elemento y abra el panel de Styles
+  </Step>
+  <Step title="Buscar variable">
+    En el campo de la propiedad (ej: Color), haga clic en el icono de variables
+  </Step>
+  <Step title="Elegir variable">
+    Seleccione la variable de la lista
+  </Step>
+  <Step title="Aplicar">
+    La variable se aplicará y se mantendrá sincronizada con el sistema
+  </Step>
+</Steps>
+
+### 4.2.5 Escalas Fundamentales: El Corazón del Sistema
+
+Las variables que vio anteriormente no son valores arbitrarios; forman parte de un sistema de **escalas fundamentales** diseñado para garantizar la coherencia visual y la jerarquía en todo el sitio. Este sistema se basa en un valor base de `1rem` y se escala de manera proporcional.
+
+#### ¿Cómo funcionan las escalas?
+
+- **Tipografía:** Define tamaños de fuente para encabezados, párrafos y otros textos, asegurando que haya una relación visual clara entre ellos.
+- **Espaciado:** Establece valores para márgenes, paddings y gaps, lo que permite una distribución consistente del espacio en la interfaz.
+
+#### Beneficios Clave:
+
+1. **Coherencia:** Todos los elementos visuales mantienen una relación armónica.
+2. **Responsividad:** Las escalas están diseñadas para adaptarse a diferentes tamaños de pantalla. Por ejemplo, los contrastes de tamaño pueden ser mayores en desktop para una lectura rápida y más sutiles en mobile para optimizar el espacio.
+3. **Mantenimiento:** Cambiar un valor base puede ajustar toda la escala de manera predecible.
+
+#### Ejemplo Práctico (Tipografía):
+
+Imagine que `H1` es `3rem`, `H2` es `2.5rem`, `H3` es `2rem`, etc. Esta progresión no es aleatoria, sino que sigue una escala definida que facilita la lectura y la comprensión de la jerarquía del contenido.
+
+<Info>
+Las escalas fundamentales son la base de la identidad visual de MUD. Al mantenerlas, garantiza que cada nuevo elemento que añada se integre perfectamente con el resto del diseño.
+</Info>
+
+## 4.3 Clases y Nomenclatura: El Lenguaje del Sistema
+
+Las **clases** son nombres que identifican elementos y definen sus estilos. El proyecto MUD utiliza una nomenclatura estricta con tres tipos principales de clases:
+
+### 4.3.1 Base Classes (Clases Base)
+
+Son clases globales que definen el estilo fundamental de un elemento.
+
+#### Sintaxis:
+
+```
+[Category] Component [Variant]
+```
+
+#### Ejemplos:
+
+- `Button Primary` → Botón principal
+- `Heading 1` → Encabezado nivel 1
+- `Card Socio` → Card de socio
+- `Section Hero` → Sección hero
+
+<Warning>
+**PROHIBIDO EDITAR SIN COMBO CLASS**
+
+Editar una clase base directamente afecta a todos los elementos que la usan. SIEMPRE añada una combo class primero.
+</Warning>
+
+#### Convenciones de Base Classes:
+
+1. **Usar PascalCase** (primera letra mayúscula)
+2. **Nombres descriptivos** que indiquen función
+3. **Categorías lógicas**: Section, Container, Grid, Card, Button, Heading, etc.
+
+### 4.3.2 Combo Classes (Clases de Sobrescritura)
+
+Las **combo classes** son clases secundarias que **sobrescriben o añaden** propiedades CSS a una clase base.
+
+#### Características:
+
+- Se añaden a una clase base existente (ej: `Button Primary is-secondary`)
+- Modifican aspectos específicos sin alterar la clase base original
+- Son ideales para variaciones de estado, tamaño o color
+
+#### Ejemplos en el Proyecto:
+
+- `is-secondary` → Variante secundaria de botones
+- `is-dark` → Variante oscura
+- `is-light` → Variante clara
+- `is-text` → Estilo de texto
+- `is-sticky` → Elemento sticky
+- `is-socios` → Estilo específico para sección de socios
+- `is-mediateca` → Estilo específico para mediateca
+- `hide` → Ocultar elemento
+- `W-100%` → Ancho 100%
+
+<Check>
+**IMPORTANTE:** Las combo classes se aplican ADICIONALMENTE a una clase base. No reemplazan la clase base.
+</Check>
+
+#### Convenciones de Combo Classes:
+
+1. **Prefijo `is-`** para estados o variantes (ej: `is-active`, `is-large`)
+2. **lowercase con guiones** (kebab-case)
+3. **Descriptivas y cortas** (ej: `is-dark`, no `is-background-color-dark`)
+
+### 4.3.3 Utility Classes (Clases de Utilidad)
+
+Son clases de propósito único que aplican una propiedad CSS específica. Son las "herramientas rápidas" del sistema.
+
+#### Categorías de Utility Classes:
+
+#### A. Layout Utilities
+
+**Grid Columns (Sistema de 12 Columnas):**
+
+- `u-column-1` → Ocupa 1 columna
+- `u-column-2` → Ocupa 2 columnas
+- `u-column-3` → Ocupa 3 columnas
+- ...
+- `u-column-12` → Ocupa 12 columnas (ancho completo)
+
+<Info>
+Estas clases solo funcionan dentro de un elemento con la clase `[Grid]`. Más detalles en la sección de Grid Global Único.
+</Info>
+
+#### B. Flexbox Utilities
+
+**Horizontal Flex (Fila):**
+
+- `u-hflex-start-start` → Fila, alineado al inicio en ambos ejes
+- `u-hflex-center-center` → Fila, centrado horizontal y verticalmente
+- `u-hflex-space-between-center` → Fila, espacio entre elementos, centrado verticalmente
+- `u-hflex-end-end` → Fila, alineado al final en ambos ejes
+
+**Vertical Flex (Columna):**
+
+- `u-vflex-start-start` → Columna, alineado al inicio en ambos ejes
+- `u-vflex-center-center` → Columna, centrado horizontal y verticalmente
+- `u-vflex-space-between-center` → Columna, espacio entre elementos, centrado horizontalmente
+
+**Sintaxis de Nomenclatura:**
+
+```
+u-[h/v]flex-[justify-content]-[align-items]
+```
+
+- `h/v` → horizontal o vertical
+- `justify-content` → start, center, end, space-between, space-around
+- `align-items` → start, center, end, stretch
+
+#### C. Spacing Utilities (Gap)
+
+Estas clases se aplican a contenedores flex o grid para crear espacios entre elementos hijos.
+
+- `u-gap-xsmall` → `0.5rem` (8px)
+- `u-gap-small` → `1rem` (16px)
+- `u-gap-medium` → `1.5rem` (24px)
+- `u-gap-large` → `2rem` (32px)
+- `u-gap-xlarge` → `3rem` (48px)
+
+<Tip>
+En lugar de usar margins individuales en cada elemento hijo, use `u-gap-*` en el contenedor padre para espaciado consistente.
+</Tip>
+
+#### D. Visibility Utilities
+
+- `hide` → `display: none`
+- `hide-tablet` → Oculto en tablet
+- `hide-mobile` → Oculto en mobile
+
+### 4.3.4 Multi-Classes (Composición)
+
+Las **multi-classes** son clases independientes que se aplican a un elemento para **componer** su estilo a partir de utilidades o componentes más pequeños. No dependen de una clase base para funcionar.
+
+#### Características:
+
+- Cada clase aplica una propiedad o un conjunto de propiedades específicas
+- Se usan para construir elementos de forma modular, combinando funcionalidades
+- Son comunes en clases de utilidad
+
+#### Ejemplos en el Proyecto:
+
+- `u-hflex-center-center` → Centra horizontal y verticalmente con flexbox
+- `u-gap-medium` → Aplica un espaciado medio entre elementos flex/grid
+- `u-column-6` → Define que un elemento ocupa 6 columnas en un grid
+
+#### Cuándo usar cada una:
+
+- Use **Combo-Classes** cuando quiera una variación de un componente ya definido (ej: un botón primario que sea más pequeño)
+- Use **Multi-Classes** cuando quiera construir un layout o un elemento combinando utilidades (ej: un `div` que sea un flexbox horizontal con un gap específico)
+
+## 4.4 Sistema de Grid Global Único
+
+### 4.4.1 Grid Global Único: Un Concepto Clave
+
+#### La Filosofía del Grid Único:
+
+A diferencia de muchos proyectos web donde cada sección tiene su propia clase de grid independiente, este proyecto utiliza un **sistema de grid global único**. Esto significa que existe una sola clase estructural `[Grid]` que define el grid de 12 columnas para todo el sitio.
+
+#### ¿Por qué un Grid Global Único?
+
+1. **Consistencia Visual:** Garantiza que todos los elementos estén alineados en una cuadrícula común, creando una apariencia ordenada y profesional en cada página.
+2. **Mantenimiento Simplificado:** No hay necesidad de gestionar múltiples definiciones de grid. Cualquier ajuste al grid principal se aplica globalmente.
+3. **Facilidad de Uso:** Los diseñadores y desarrolladores pueden confiar en un sistema predecible para posicionar elementos.
+
+#### Cómo se Combina con las Clases de Columna (`u-column-*`):
+
+Una vez que un contenedor tiene la clase `[Grid]`, los elementos hijos dentro de él pueden usar las clases `u-column-1` a `u-column-12` para definir cuántas columnas ocuparán.
+
+#### Ejemplo de Uso:
+
+```html
+<div class="Grid">
+  <div class="u-column-6">Contenido de 6 columnas</div>
+  <div class="u-column-6">Contenido de 6 columnas</div>
+</div>
+```
+
+<Info>
+Este sistema garantiza que todas las páginas del sitio compartan la misma estructura de columnas, facilitando el diseño responsive y la coherencia visual.
+</Info>
+
+### 4.4.2 Estructura del Grid
+
+El grid de MUD es un sistema de **12 columnas** con las siguientes características:
+
+- **Columnas:** 12 (divisible por 2, 3, 4, 6)
+- **Gap:** Variable según breakpoint (2rem en desktop, 1.5rem en tablet, 1rem en mobile)
+- **Max Width:** 1440px (contenedor centrado)
+
+#### Layouts Comunes:
+
+| Layout | Clases de Columna | Uso |
+|--------|-------------------|-----|
+| **Full Width** | `u-column-12` | Hero sections, banners |
+| **Two Columns** | `u-column-6` + `u-column-6` | Texto + Imagen |
+| **Three Columns** | `u-column-4` × 3 | Cards de experiencias |
+| **Four Columns** | `u-column-3` × 4 | Logos de socios |
+| **Sidebar + Content** | `u-column-4` + `u-column-8` | Blog layout |
+
+#### Ejemplo Completo de Grid:
+
+```html
+<div class="Section">
+  <div class="Container">
+    <div class="Grid u-gap-large">
+      <!-- Elemento de 4 columnas -->
+      <div class="u-column-4">
+        <div class="Card">...</div>
+      </div>
+      <!-- Elemento de 4 columnas -->
+      <div class="u-column-4">
+        <div class="Card">...</div>
+      </div>
+      <!-- Elemento de 4 columnas -->
+      <div class="u-column-4">
+        <div class="Card">...</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### 4.4.3 Responsive Grid Behavior
+
+El grid se ajusta automáticamente en cada breakpoint:
+
+| Breakpoint | Columnas Visibles | Gap |
+|------------|-------------------|-----|
+| **Desktop** | 12 | 2rem (32px) |
+| **Tablet** | 8-12 (depende) | 1.5rem (24px) |
+| **Mobile Landscape** | 4-6 (depende) | 1rem (16px) |
+| **Mobile Portrait** | 2-4 (depende) | 0.75rem (12px) |
+
+<Check>
+Los elementos con `u-column-*` se apilan automáticamente en mobile si no se sobrescriben.
+</Check>
+
+## 4.5 Componentes Reutilizables
+
+Los componentes son bloques de diseño prefabricados que se reutilizan en todo el sitio. Hay dos tipos:
+
+### 4.5.1 Global Components
+
+Componentes que aparecen en todas las páginas:
+
+#### A. Header (`[Page] Header`)
+
+- **Ubicación:** Top de todas las páginas
+- **Elementos:** Logo, Navegación, Botón CTA
+- **Variantes:** Transparente (Homepage), Sólido (Páginas internas)
+
+<Warning>
+Cambios aquí afectan TODAS las páginas
+</Warning>
+
+#### B. Footer (`[Page] Footer`)
+
+- **Ubicación:** Bottom de todas las páginas
+- **Elementos:** Navegación, Redes Sociales, Legal, Newsletter
+
+<Warning>
+Cambios aquí afectan TODAS las páginas
+</Warning>
+
+### 4.5.2 Local Components
+
+Componentes específicos usados en páginas concretas:
+
+#### Cards
+
+- `Card Socio` → Card de socio con logo, nombre, descripción
+- `Card Experiencia` → Card de experiencia con imagen, título, categoría
+- `Card Ventaja` → Card de ventaja con icono y texto
+- `Card Blog` → Card de artículo de blog
+
+#### Lists
+
+- `List Experiencias` → Lista de experiencias con filtros
+- `List Socios` → Lista de socios con filtros
+
+#### CTAs (Call to Actions)
+
+- `CTA Primary` → CTA principal
+- `CTA Secondary` → CTA secundario
+- `CTA Newsletter` → CTA de newsletter
+
+#### Forms
+
+- `Form Newsletter` → Formulario de suscripción
+- `Form Contacto` → Formulario de contacto
+
+#### UI Elements
+
+- `Tag` → Etiqueta de categoría
+- `Dropdown` → Menú desplegable
+- `Lightbox` → Modal de imagen
+
+### 4.5.3 Cómo Usar Componentes
+
+<Steps>
+  <Step title="Insertar desde Components">
+    En el panel izquierdo, vaya a Components y arrastre el componente al lienzo
+  </Step>
+  <Step title="Editar propiedades">
+    Con el componente seleccionado, vaya al panel derecho → Settings Tab
+  </Step>
+  <Step title="NO editar estructura">
+    NO modifique la estructura interna del componente (no añada/elimine elementos internos)
+  </Step>
+  <Step title="SI editar contenido">
+    SÍ puede cambiar textos, imágenes y enlaces dentro del componente
+  </Step>
+</Steps>
+
+## 4.6 Responsive Design: Estrategia "Desktop First"
+
+El proyecto MUD utiliza una estrategia **Desktop First**, lo que significa que los estilos se definen primero para escritorio y luego se ajustan hacia abajo para dispositivos más pequeños.
+
+### Breakpoints del Proyecto
+
+| Nombre | Rango | Uso |
+|--------|-------|-----|
+| **Desktop Base** | ≥ 992px | Diseño principal |
+| **Large** | ≥ 1200px | Pantallas grandes |
+| **XL** | ≥ 1440px | Pantallas extra grandes |
+| **XXL** | ≥ 1920px | Pantallas 4K |
+| **Tablet** | ≤ 991px | Tablets |
+| **Mobile Landscape** | ≤ 767px | Móviles horizontales |
+| **Mobile Portrait** | ≤ 478px | Móviles verticales |
+
+### Flujo de Trabajo Responsive
+
+<Steps>
+  <Step title="Diseñar en Desktop">
+    Seleccione el breakpoint Desktop (⭐) y diseñe la vista principal
+  </Step>
+  <Step title="Verificar en Tablet">
+    Cambie al breakpoint Tablet (📱) y ajuste si es necesario
+  </Step>
+  <Step title="Verificar en Mobile Landscape">
+    Cambie al breakpoint Mobile Landscape (📱) y ajuste si es necesario
+  </Step>
+  <Step title="Verificar en Mobile Portrait">
+    Cambie al breakpoint Mobile Portrait (📱) y realice ajustes finales
+  </Step>
+</Steps>
+
+<Tip>
+Los cambios realizados en breakpoints inferiores NO afectan a los superiores, pero los cambios en breakpoints superiores SÍ "caen" hacia abajo.
+</Tip>
+
+## 4.7 Mejores Prácticas del Sistema
+
+### ✅ HAGA ESTO:
+
+1. **Use variables** para colores, tipografía y espaciado
+2. **Añada combo classes** antes de editar clases base
+3. **Reutilice componentes** en lugar de crear desde cero
+4. **Respete la nomenclatura** de clases (PascalCase para base, kebab-case para combo)
+5. **Use utility classes** para layouts simples (flexbox, grid)
+6. **Verifique responsive** en todos los breakpoints
+7. **Documente cambios** importantes en el sistema
+
+### ❌ NO HAGA ESTO:
+
+1. **NO use colores hex directos** (siempre variables)
+2. **NO edite clases base sin combo class**
+3. **NO modifique componentes globales** sin consultar
+4. **NO cree nuevas clases** sin seguir la nomenclatura
+5. **NO use valores arbitrarios** (use escalas del sistema)
+6. **NO mezcle utility classes con base classes** (use combo classes)
+7. **NO rompa el grid global** (respete las 12 columnas)
+
+## 4.8 Troubleshooting del Sistema
+
+### Problema 1: "El botón no se ve como los demás"
+**Causa:** No está usando la clase base correcta  
+**Solución:** Use `Button Primary` como clase base y añada combo classes para variaciones
+
+### Problema 2: "El espaciado no es consistente"
+**Causa:** Uso de valores arbitrarios en lugar de variables  
+**Solución:** Use variables `Space/*` para todos los margins, paddings y gaps
+
+### Problema 3: "Los colores son diferentes en distintas páginas"
+**Causa:** Uso de hex directos en lugar de variables  
+**Solución:** Reemplace todos los hex directos con variables `Color/*`
+
+### Problema 4: "El grid no se alinea correctamente"
+**Causa:** No está usando `[Grid]` + `u-column-*`  
+**Solución:** Asegúrese de que el contenedor tenga la clase `[Grid]` y los hijos usen `u-column-*`
+
+## 4.9 Documentación Externa: Notion
+
+Para una comprensión más profunda del sistema de diseño, consulte la documentación completa en Notion:
+
+<Card
+  title="The System Documentation"
+  icon="notion"
+  href="https://www.notion.so/The-System-documentation-2bd6382d9e128118a29ece61b0fb15bb"
+>
+  Acceda a la documentación completa del sistema de diseño, incluyendo ejemplos visuales, guías de uso y actualizaciones.
+</Card>
+
+<Info>
+La documentación de Notion es gestionada por el equipo de diseño y se actualiza regularmente con nuevas convenciones y componentes.
+</Info>
+
+## 4.10 Resumen de Convenciones
+
+### Nomenclatura de Clases
+
+| Tipo | Sintaxis | Ejemplo |
+|------|----------|---------|
+| **Base Class** | `[Category] Component [Variant]` | `Button Primary` |
+| **Combo Class** | `is-[modifier]` | `is-dark`, `is-large` |
+| **Utility Class** | `u-[property]-[value]` | `u-column-6`, `u-gap-medium` |
+
+### Jerarquía de Variables
+
+```
+Color/
+├── Primary/
+│   ├── Gold
+│   └── Beige
+├── Neutrals/
+│   ├── Neutral-Dark
+│   ├── Neutral-Medium
+│   ├── Neutral-Light
+│   └── White
+└── Semantic/
+    ├── Success
+    ├── Error
+    └── Warning
+
+Type/
+├── H1, H2, H3, H4, H5, H6
+├── Body-Large, Body, Body-Small
+└── Caption
+
+Space/
+├── XXS, XS, S, M, L, XL, XXL
+└── (Valores en rem basados en escala de 8px)
+```
+
+---
+
+<Note>
+**Siguiente paso:** Ahora que comprende el sistema de diseño, está listo para gestionar el contenido dinámico del sitio. Continúe al **[Módulo 5: Gestión de Contenidos (CMS)](/modulo-5-cms)**.
+</Note>
+

@@ -1,0 +1,102 @@
+---
+title: "Módulo 2: Configuración del Sitio"
+description: "Configuración técnica del sitio: SEO, dominios, formularios y backups"
+---
+
+# Módulo 2: Configuración del Sitio (Site Settings)
+
+El panel de **Site Settings** es el centro de control administrativo. Aquí no se edita el diseño, sino cómo se comporta la web de cara a Internet, Google y los usuarios.
+
+**Acceso:** Desde el Dashboard > Icono `...` > **Settings**.
+O desde el Designer > Logo de Webflow (arriba izq) > **Site Settings**.
+
+## 2.1 Pestaña General
+
+Configuraciones básicas de identidad.
+
+### Timezone (Zona Horaria)
+
+- **Configuración:** Debe estar fijada en **"Europe/Madrid"**.
+- **Impacto:** Afecta a la publicación programada de artículos. Si está mal configurada, una noticia programada para las 9:00 AM podría salir a una hora incorrecta.
+
+### Icons
+
+- **Favicon:** El icono de 32x32px que se ve en la pestaña del navegador.
+- **Webclip:** El icono de 256x256px que aparece si un usuario guarda la web en la pantalla de inicio de su iPhone/Android.
+
+## 2.2 Pestaña Publishing (Dominios)
+
+Aquí gestionamos dónde vive la web.
+
+### 1. Staging Domain (`madrid-unique.webflow.io`)
+
+- Es un dominio de pruebas gratuito.
+- **Uso:** Siempre debe publicar aquí primero. Sirve para validar cambios internos, revisar cómo queda un nuevo socio o probar una nueva sección sin que el público lo vea.
+
+### 2. Production Domain (`madriduniquedestination.com`)
+
+- Es el dominio oficial.
+- **Primary:** Asegúrese de que la versión `www` o la versión sin `www` está marcada como "Primary" para evitar contenido duplicado en Google (SEO). Webflow redirigirá automáticamente la otra.
+
+## 2.3 Pestaña SEO
+
+Configuraciones técnicas para buscadores.
+
+### Indexing
+
+<Warning>
+*Disable Webflow Subdomain Indexing:* **Debe estar ACTIVADO**. Esto evita que Google indexe la versión de pruebas (`.webflow.io`), lo cual sería perjudicial para el SEO del dominio real.
+</Warning>
+
+### Sitemap
+
+Webflow genera el `sitemap.xml` automáticamente. Verifique que no hay errores en la generación.
+
+### Google Site Verification
+
+Aquí reside el código de verificación de Google Search Console. **No borrar.**
+
+## 2.4 Pestaña Forms (Formularios)
+
+Gestión de los datos que entran por la web (Contacto, Newsletter, Solicitudes).
+
+### A. Notificaciones (Form Notifications)
+
+- **Send form submissions to:** Aquí se listan los emails que reciben aviso cuando alguien rellena un formulario.
+- **Formato:** Puede añadir varios correos separados por comas (ej: `info@madridunique.com, marketing@madridunique.com`).
+- **Subject Line:** Personalice el asunto (ej: "Nuevo Lead desde Web").
+
+### B. Base de Datos (Submission Data)
+
+Webflow guarda una copia de seguridad de todos los mensajes recibidos.
+
+**Procedimiento para descargar la Newsletter:**
+
+1. Vaya al final de la página a "Form Submission Data".
+2. En el desplegable "Select Form", elija **"Newsletter"**.
+3. Pulse **Download CSV**.
+
+<Tip>
+**Nota Técnica:** El archivo CSV se descarga en formato estándar. Al abrirlo en Excel, asegúrese de importarlo usando codificación **UTF-8** para que los acentos y la "ñ" se vean correctamente.
+</Tip>
+
+## 2.5 Pestaña Backups (Copias de Seguridad)
+
+Gestión de desastres y recuperación.
+
+- **Automáticos:** Webflow realiza una "instantánea" (snapshot) cada 20 publicaciones automáticas.
+
+### Restauración
+
+Para volver a una versión anterior, simplemente haga clic en el botón **Restore** junto a la fecha deseada.
+
+<Warning>
+**Precaución:** Restaurar una copia borra TODO el trabajo hecho después de esa fecha (incluidos nuevos socios o noticias creadas en el CMS).
+</Warning>
+
+---
+
+<Note>
+**Siguiente paso:** Ahora que la configuración técnica está clara, entraremos en el corazón de la web. Pase al **[Módulo 3: El Entorno de Trabajo](/modulo-3-designer)**.
+</Note>
+

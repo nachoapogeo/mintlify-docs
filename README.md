@@ -1,43 +1,61 @@
-# Mintlify Starter Kit
+# Manual de Operaciones Web - Madrid Unique Destination
 
-Use the starter kit to get your docs deployed and ready to customize.
+Documentación técnica interactiva para la gestión y mantenimiento del sitio web de Madrid Unique Destination en Webflow.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## 📚 Contenido
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+7 módulos completos optimizados para el equipo de Madrid Unique Destination:
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+1. **Módulo 1:** Bienvenida a Webflow
+2. **Módulo 2:** Configuración del Sitio
+3. **Módulo 3:** El Entorno de Trabajo (Designer)
+4. **Módulo 4:** Arquitectura de Diseño (The System)
+5. **Módulo 5:** Gestión de Contenidos (CMS)
+6. **Módulo 6:** Gestión de Archivos y Assets
+7. **Módulo 7:** Mantenimiento y Publicación
 
-## Development
+## 🚀 Deploy en Mintlify Cloud
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+Esta documentación está desplegada automáticamente en Mintlify Cloud.
+
+## 💻 Desarrollo Local
+
+### Instalación
+```bash
+npm i -g mintlify
+```
+
+### Ejecutar
+```bash
+cd mintlify-docs
+mintlify dev
+```
+
+La documentación estará en `http://localhost:3000`
+
+## 🎨 Personalización
+
+- **Colores:** Configurados con la paleta de Madrid Unique Destination
+- **Logos:** `/logo/light.svg` y `/logo/dark.svg`
+- **Favicon:** `/favicon.svg`
+- **Estilos custom:** `/styles.css`
+- **Configuración:** `/docs.json`
+
+## 📖 Estructura
 
 ```
-npm i -g mint
+.
+├── docs.json              # Configuración principal de Mintlify
+├── styles.css            # Estilos personalizados
+├── index.mdx             # Página de inicio
+├── introduccion.mdx      # Introducción
+├── modulo-*.mdx          # 7 módulos de documentación
+├── logo/                 # Logos light/dark
+└── images/               # Imágenes
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+---
 
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+**Cliente:** Madrid Unique Destination  
+**Desarrollado por:** Apogeo Studio  
+**Última actualización:** Diciembre 2025

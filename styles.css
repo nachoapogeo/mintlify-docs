@@ -1,0 +1,43 @@
+/* Estilos Personalizados - Madrid Unique Destination */
+
+/* Fix: Prevenir overflow horizontal en la sidebar */
+nav[aria-label="Sidebar navigation"] a,
+nav[aria-label="Sidebar navigation"] span {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+  line-height: 1.4 !important;
+  hyphens: auto !important;
+}
+
+/* Asegurar que los items de navegación no causen overflow */
+nav[aria-label="Sidebar navigation"] li {
+  overflow: visible !important;
+}
+
+/* Mejorar el espaciado para items multi-línea */
+nav[aria-label="Sidebar navigation"] a {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  display: block !important;
+}
+
+/* Prevenir overflow en títulos de grupo */
+nav[aria-label="Sidebar navigation"] h5 {
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+/* Asegurar que el contenedor principal de la sidebar no tenga overflow-x */
+aside {
+  overflow-x: hidden !important;
+}
+
+/* Mejorar legibilidad en títulos largos */
+nav[aria-label="Sidebar navigation"] a > div {
+  display: block !important;
+  width: 100% !important;
+}
+

@@ -1,0 +1,68 @@
+---
+title: "Módulo 7: Mantenimiento y Publicación"
+description: "Flujos de publicación seguros y gestión de backups"
+---
+
+# Módulo 7: Mantenimiento y Publicación
+
+El último paso de cualquier flujo de trabajo es la publicación. En Webflow, guardar no es lo mismo que publicar.
+
+## 7.1 Entornos de Publicación
+
+Webflow ofrece dos entornos seguros:
+
+1. **Staging (`.webflow.io`):** Entorno de pruebas.
+2. **Production (`.com`):** Entorno real.
+
+### Flujo de Publicación Seguro
+
+<Steps>
+  <Step title="Realizar cambios">
+    Realice sus cambios en el Designer o CMS.
+  </Step>
+  <Step title="Publicar en Staging">
+    Pulse el botón **Publish** (arriba a la derecha). Marque **SOLO** el dominio `.webflow.io` y pulse "Publish to selected domains".
+  </Step>
+  <Step title="Validar">
+    Abra esa URL en una pestaña nueva y revise que todo se ve bien (en móvil y escritorio).
+  </Step>
+  <Step title="Publicar en Producción">
+    Si la validación es correcta, vuelva al botón Publish, marque ahora el dominio `.com` y publique.
+  </Step>
+</Steps>
+
+## 7.2 Gestión de Desastres (Backups)
+
+¿Qué hacer si borra una página por error o rompe el diseño?
+
+<Check>
+**NO ENTRE EN PÁNICO.** Webflow guarda todo.
+</Check>
+
+### Restaurar una Copia de Seguridad
+
+1. Vaya a **Site Settings** > **Backups**.
+2. Verá una lista cronológica. Webflow crea un "Autosave" frecuentemente.
+3. Busque una versión de hace 1 hora o del día anterior (cuando todo funcionaba bien).
+4. Pulse el botón **Restore**.
+5. La web se reiniciará en ese punto exacto del tiempo.
+
+<Warning>
+**Aviso:** Restaurar una copia de seguridad es una acción destructiva hacia el futuro. Perderá cualquier cambio (diseño o nuevos socios en el CMS) que haya hecho *después* de la fecha de la copia de seguridad.
+</Warning>
+
+### Crear un Punto de Restauración Manual
+
+Antes de hacer cambios arriesgados (ej: rediseñar la Home), cree un seguro de vida:
+
+1. En el Designer, pulse `Cmd + Shift + S` (Mac) o `Ctrl + Shift + S` (Windows).
+2. Escriba un nombre descriptivo: *"Antes de cambios verano 2025"*.
+3. Pulse **Save**.
+4. Ahora ese punto estará claramente identificado en la lista de Backups.
+
+---
+
+## Fin del Manual
+
+Con estos 7 módulos, el equipo de Madrid Unique Destination está capacitado para operar la web con total autonomía. Para cambios estructurales o nuevas funcionalidades, contacte con el equipo de desarrollo.
+

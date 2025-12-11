@@ -1,0 +1,581 @@
+---
+title: "Módulo 3: El Entorno de Trabajo (Webflow Designer)"
+description: "Guía completa del Designer: interfaz, herramientas, componentes y flujos de trabajo"
+---
+
+# Módulo 3: El Entorno de Trabajo (Webflow Designer) - AVANZADO
+
+El **Webflow Designer** no es solo un editor de contenido; es una interfaz de desarrollo visual completa. Aunque potente, su complejidad puede ser intimidante. Este módulo desglosa la interfaz en profundidad, distinguiendo entre lo que debe usar y lo que debe evitar para mantener la integridad del sitio.
+
+## 3.1 Anatomía Completa de la Interfaz
+
+El Webflow Designer se divide en **cinco áreas principales**:
+
+1. **Barra Superior (Top Bar):** Controles globales de proyecto
+2. **Barra Lateral Izquierda:** Estructura y contenido
+3. **El Lienzo (Canvas):** Área de trabajo visual
+4. **Barra Lateral Derecha:** Estilos y configuración
+5. **Barra Inferior:** Breadcrumbs y controles de zoom
+
+## 3.2 Barra Superior (Top Bar)
+
+La barra superior es el centro de comando del Designer. Cada icono tiene funciones específicas que debe conocer en detalle.
+
+### A. Logo de Webflow (Esquina Superior Izquierda)
+
+- **Función:** Regreso al Dashboard
+- **Uso:** Haga clic para volver al panel principal y ver todos sus proyectos
+
+<Warning>
+Cualquier cambio no publicado permanecerá como borrador
+</Warning>
+
+### B. Selector de Breakpoints (Responsive)
+
+**[HERRAMIENTA CRÍTICA]**
+
+Los iconos de dispositivos en el centro de la barra superior controlan qué vista está editando:
+
+1. **⭐ Desktop (Base)** - `>= 992px`
+   - **Uso:** SIEMPRE empiece aquí
+   - Los estilos creados aquí "caen" hacia abajo a dispositivos más pequeños
+
+2. **📱 Tablet** - `<= 991px`
+   - **Uso:** Ajustes específicos para tablets
+   - Los cambios aquí NO afectan a Desktop, pero SÍ afectan a Mobile
+
+3. **📱 Mobile Landscape** - `<= 767px`
+   - **Uso:** Vista horizontal de móviles
+   - Los cambios aquí también afectan a Mobile Portrait
+
+4. **📱 Mobile Portrait** - `<= 478px`
+   - **Uso:** Vista vertical de móviles (la más pequeña)
+   - Los cambios aquí SOLO afectan a este breakpoint
+
+### REGLA DE ORO DEL RESPONSIVE
+
+<Check>
+✅ **Desktop → Mobile:** Los estilos caen hacia abajo
+</Check>
+
+<Warning>
+❌ **Mobile → Desktop:** Los estilos NO suben
+</Warning>
+
+**Flujo de Trabajo Correcto:**
+1. Diseñe en Desktop
+2. Verifique en Tablet (ajuste si es necesario)
+3. Verifique en Mobile Landscape (ajuste si es necesario)
+4. Verifique en Mobile Portrait (ajuste si es necesario)
+
+### E. Share (Compartir)
+
+- **Función:** Compartir un enlace de vista previa con terceros
+- **Uso:** Genere un enlace público temporal para revisiones
+
+**Opciones del Share Link:**
+- **Public Share Link:** Cualquiera con el enlace puede ver
+- **Password Protected:** Requiere contraseña
+- **Expiration Date:** Configure fecha de expiración
+
+### F. Comments (Comentarios Colaborativos)
+
+**[HERRAMIENTA DE COLABORACIÓN]**
+
+El sistema de comentarios permite:
+- **Menciones:** Use `@` para notificar a colaboradores
+- **Resolución:** Marque comentarios como resueltos
+- **Hilos:** Responda a comentarios para crear conversaciones
+- **Notificaciones:** Reciba emails cuando le mencionen
+
+<Tip>
+Use comentarios contextuales para solicitar cambios específicos, reportar bugs visuales o dejar notas para el equipo.
+</Tip>
+
+### G. Publish (Publicar)
+
+**[ACCIÓN CRÍTICA]**
+
+<Warning>
+**ADVERTENCIA:** Este botón actualiza el sitio REAL que ven los usuarios
+</Warning>
+
+**Proceso de Publicación:**
+1. Haga clic en "Publish"
+2. Webflow muestra un resumen de cambios
+3. **REVISE CUIDADOSAMENTE** los cambios listados
+4. Confirme con "Publish to [dominio]"
+5. La publicación tarda 10-30 segundos
+
+**REGLAS CRÍTICAS:**
+- **NUNCA** publique sin revisar primero en Preview
+- **SIEMPRE** verifique los cambios en todos los breakpoints
+- **NUNCA** publique cambios importantes sin backup
+- **SIEMPRE** documente cambios mayores
+
+## 3.3 Barra Lateral Izquierda: Estructura y Contenido
+
+### A. Add Elements (Icono +)
+
+**[USO RESTRINGIDO EN MUD]**
+
+<Warning>
+**POLÍTICA DE USO PARA MUD:**
+- **PROHIBIDO:** Usar elementos básicos (Div Block, Container genérico)
+- **PERMITIDO:** Usar la pestaña "Components" para insertar componentes prefabricados
+- **EXCEPCIÓN:** Elementos de texto (Paragraph, Heading) dentro de secciones existentes
+</Warning>
+
+### B. Components (Icono de Cubo)
+
+**[HERRAMIENTA RECOMENDADA]**
+
+Los componentes se identifican por su **borde verde** al seleccionarlos.
+
+**Tipos de Componentes:**
+
+1. **Global Components (Símbolo de globo):**
+   - `[Page] Header`
+   - `[Page] Footer`
+
+<Warning>
+**ADVERTENCIA CRÍTICA:** Cambios en componentes globales afectan TODAS las páginas. Solo edite con extrema precaución.
+</Warning>
+
+2. **Local Components:**
+   - Cards (Experiencias, Ventajas, Socios)
+   - Lists (Experiencias, Socios)
+   - CTAs (Call to Actions)
+   - Forms (Newsletter, Contacto)
+   - UI Elements (Tags, Dropdowns, Lightbox)
+
+**Cómo Usar Componentes:**
+
+<Steps>
+  <Step title="Insertar Componente">
+    Abra Components en la barra izquierda, navegue por las carpetas y arrastre el componente al lienzo
+  </Step>
+  <Step title="Editar Propiedades">
+    Seleccione el componente y vaya al panel derecho → pestaña "Settings"
+  </Step>
+  <Step title="No Editar Estructura">
+    NO edite la estructura interna directamente en el lienzo
+  </Step>
+</Steps>
+
+### C. Navigator (Icono de Árbol de Capas)
+
+**[HERRAMIENTA CRÍTICA - USE CONSTANTEMENTE]**
+
+<Info>
+**Por qué es crítico:** Hacer clic en el lienzo a menudo selecciona el elemento incorrecto. El Navigator permite selección quirúrgica de cualquier elemento.
+</Info>
+
+**Funciones del Navigator:**
+
+1. **Selección Precisa:** Haga clic en cualquier elemento de la lista
+2. **Reordenamiento (Drag & Drop):** Arrastre elementos para cambiar su orden
+3. **Visibilidad:** Icono de ojo para ocultar/mostrar en el Designer
+4. **Menú Contextual:** Click derecho para copiar, duplicar, eliminar, etc.
+
+<Warning>
+**ERRORES COMUNES:**
+- ❌ Arrastrar una sección completa DENTRO de otra sección
+- ❌ Eliminar elementos estructurales por accidente
+- ❌ No verificar dónde se insertará al arrastrar
+</Warning>
+
+### D. Pages (Icono de Página)
+
+**[GESTIÓN DE ESTRUCTURA DEL SITIO]**
+
+**Funciones de Páginas:**
+
+1. **Crear Nueva Página:** Click en el icono "+"
+2. **Page Settings (Engranaje):**
+   - **SEO Settings:** Meta Title, Meta Description, Open Graph Image
+   - **Page Settings:** Slug, Parent Folder, Password Protection
+
+3. **Páginas Template (Plantillas CMS):**
+   - `Detail_socios` → Plantilla para cada socio
+   - `Detail_experiencias` → Plantilla para cada experiencia
+   - Cambios aquí afectan a todos los items de esa colección
+
+### E. CMS (Icono de Base de Datos)
+
+**[GESTIÓN DE CONTENIDO DINÁMICO]**
+
+**Colecciones en el Proyecto:**
+
+1. **Socios** (72 items)
+2. **Experiencias** (38 items)
+3. **Blogs** (6 items)
+4. **Mediatecas** (27 items)
+5. **Apariciones en Medios** (18 items)
+
+<Check>
+Desde el panel CMS puede crear, editar y gestionar todo el contenido sin usar el lienzo. Ver [Módulo 5](/modulo-5-cms) para flujo de trabajo completo.
+</Check>
+
+### F. Assets (Icono de Imagen)
+
+**[GESTOR DE MEDIOS]**
+
+**Funciones de Assets:**
+
+1. **Subir Archivos:** Click en "Upload" o arrastre archivos
+2. **Organización:** Crear carpetas lógicas
+3. **Búsqueda y Filtros:** Por nombre, tipo, fecha
+4. **Optimización Automática:** Webflow optimiza imágenes automáticamente
+
+<Tip>
+**MEJORES PRÁCTICAS:**
+- ✅ Use imágenes optimizadas antes de subir
+- ✅ Use nombres descriptivos (ej: `socio-hotel-ritz.jpg`)
+- ✅ Organice en carpetas desde el principio
+- ✅ Use SVG para logos e iconos
+</Tip>
+
+## 3.4 El Lienzo (Canvas): Área de Trabajo Visual
+
+### Modos de Selección
+
+**Selección Simple (1 Click):**
+- Selecciona el elemento clickeado
+- Muestra borde azul alrededor
+- Panel derecho muestra estilos del elemento
+
+**Selección de Texto (Doble Click en Texto):**
+- Entra en modo edición de texto
+- Cursor de texto activo
+- **Salir:** Click fuera o `Esc`
+
+### Breadcrumbs (Barra Inferior)
+
+**[HERRAMIENTA DE NAVEGACIÓN]**
+
+- **Ubicación:** Barra gris en la parte inferior del lienzo
+- **Función:** Muestra la ruta de jerarquía del elemento seleccionado
+- **Ejemplo:** `Body > Section Hero > Container > Grid > Div > Heading`
+
+<Tip>
+Haga clic en cualquier elemento de la ruta para seleccionarlo. Útil para "subir" en la jerarquía rápidamente.
+</Tip>
+
+## 3.5 Barra Lateral Derecha: Estilos y Configuración
+
+La barra derecha controla el aspecto visual de los elementos. **Esta es la zona de mayor riesgo.**
+
+### A. STYLE TAB: Panel de Estilos Completo
+
+#### 1. Selector de Clases (Parte Superior)
+
+**[ZONA CRÍTICA - LEER CUIDADOSAMENTE]**
+
+**Tipos de Clases:**
+
+1. **Clase Base (Azul):**
+   - Ejemplo: `Heading 1`, `Button Primary`
+   - Son clases globales del sistema
+
+<Warning>
+**NUNCA** edite sin combo class
+</Warning>
+
+2. **Combo Class (Verde):**
+   - Ejemplo: `Heading 1` + `is-white`
+   - Se añade a la clase base para variaciones
+
+<Check>
+**SEGURO** de editar
+</Check>
+
+**Cómo Añadir Combo Class:**
+
+<Steps>
+  <Step title="Seleccionar elemento">
+    Asegúrese de que tenga una clase base
+  </Step>
+  <Step title="Escribir nombre">
+    En el campo "Add Class" escriba el nombre de la combo class (ej: `is-white`)
+  </Step>
+  <Step title="Aplicar">
+    Presione `Enter` y la combo class se añade
+  </Step>
+  <Step title="Editar estilos">
+    Ahora puede editar estilos específicos sin afectar la clase base
+  </Step>
+</Steps>
+
+**REGLAS DE ORO:**
+- ✅ USE combo classes para variaciones
+- ✅ Nombres descriptivos (is-white, is-large, is-homepage)
+- ❌ NO edite clases base directamente
+- ❌ NO cree clases nuevas sin verificar si existe algo similar
+
+#### 2. States (Estados del Elemento)
+
+**[INTERACCIONES VISUALES]**
+
+| Estado | Función | Uso Común |
+|--------|---------|-----------|
+| **None (Normal)** | Estado por defecto | Estado base del elemento |
+| **Hover** | Al pasar el ratón | Botones, enlaces, cards |
+| **Pressed** | Al hacer click | Botones, enlaces |
+| **Focused** | Al enfocar (teclado) | Inputs, botones |
+
+<Tip>
+Siempre defina el estado "None" primero, luego añada interacciones para estados Hover/Pressed.
+</Tip>
+
+#### 3. Layout Panel
+
+**[ESTRUCTURA Y POSICIONAMIENTO]**
+
+**Display:**
+- **Block:** Elemento de bloque (ocupa línea completa)
+- **Inline Block:** Bloque en línea
+- **Flex:** Flexbox (layout flexible)
+- **Grid:** CSS Grid (layout de cuadrícula)
+
+<Warning>
+Cambiar Display puede romper el layout. Solo toque si sabe lo que hace.
+</Warning>
+
+#### 4. Spacing Panel (Modelo de Caja)
+
+**[CONTROL ESPACIAL - USO FRECUENTE]**
+
+**Margin (Espacio Exterior):**
+- Empuja elementos vecinos
+- Puede ser negativo
+- Use para separar secciones
+
+**Padding (Espacio Interior):**
+- Espacio dentro del elemento
+- Empuja el contenido hacia adentro
+- Use para "aire" dentro de elementos
+
+<Tip>
+**MEJORES PRÁCTICAS:**
+- ✅ Use rem para espaciados (respeta accesibilidad)
+- ✅ Use las variables del sistema cuando sea posible
+- ❌ NO use valores enormes (>100px)
+</Tip>
+
+#### 5. Typography Panel
+
+**[CONTROL TIPOGRÁFICO]**
+
+**Font Family:**
+- **Generalsans Variable:** Headings
+- **Inherit (Arial):** Párrafos
+
+<Warning>
+NO use fuentes fuera del sistema
+</Warning>
+
+**Text Color:**
+
+<Check>
+**SIEMPRE use variables de color** - Nunca use hex directo
+</Check>
+
+Variables principales:
+- `Color/Neutrals/Neutral-Dark`: Negro principal
+- `Color/Neutrals/Neutral-Light`: Blanco
+- `Color/Primary/Gold`: Acento principal
+
+### B. SETTINGS TAB: Configuración del Elemento
+
+**[PESTAÑA SEGURA - USE LIBREMENTE]**
+
+#### 1. Link Settings (Para Elementos de Enlace)
+
+**Link Type:**
+- **Page:** Enlace a página interna
+- **Section:** Enlace a sección de la página (ancla)
+- **Email:** Enlace mailto
+- **Phone:** Enlace tel
+- **URL:** Enlace externo
+- **File:** Enlace a archivo en Assets
+
+<Tip>
+Para enlaces externos, marque "Open in new tab" ✅
+</Tip>
+
+#### 2. Element Settings
+
+**Element ID:**
+- ID único para el elemento
+- Útil para anclas de navegación (ej: `#contacto`)
+
+<Warning>
+IDs deben ser únicos en la página
+</Warning>
+
+#### 3. Image Settings
+
+**Alt Text:**
+
+<Check>
+**IMPORTANTE para SEO y accesibilidad** - Describa la imagen (ej: "Logo de Hotel Ritz Madrid")
+</Check>
+
+## 3.6 Flujos de Trabajo Comunes en el Designer
+
+### Flujo 1: Editar Texto de una Sección Existente
+
+<Steps>
+  <Step title="Localizar">
+    Localice la sección en el lienzo
+  </Step>
+  <Step title="Doble clic">
+    Haga doble clic en el texto
+  </Step>
+  <Step title="Editar">
+    Edite el contenido
+  </Step>
+  <Step title="Guardar">
+    Presione `Esc` y luego **Save** (Cmd/Ctrl + S)
+  </Step>
+</Steps>
+
+### Flujo 2: Cambiar una Imagen
+
+<Steps>
+  <Step title="Localizar imagen">
+    Localice la imagen en el lienzo
+  </Step>
+  <Step title="Doble clic">
+    Doble clic en la imagen (abre Asset Manager)
+  </Step>
+  <Step title="Seleccionar">
+    Seleccione nueva imagen o suba una nueva
+  </Step>
+  <Step title="Alt Text">
+    Verifique Alt Text en Settings Tab
+  </Step>
+  <Step title="Guardar">
+    **Save**
+  </Step>
+</Steps>
+
+### Flujo 3: Añadir un Nuevo Componente
+
+<Steps>
+  <Step title="Abrir Components">
+    Abra Components en barra izquierda
+  </Step>
+  <Step title="Arrastrar">
+    Arrastre el componente al lienzo
+  </Step>
+  <Step title="Editar propiedades">
+    Con el componente seleccionado, vaya a Settings Tab y edite las propiedades
+  </Step>
+  <Step title="Verificar responsive">
+    Verifique en todos los breakpoints
+  </Step>
+  <Step title="Guardar">
+    **Save**
+  </Step>
+</Steps>
+
+## 3.7 Atajos de Teclado Esenciales
+
+### Navegación
+
+| Atajo | Función |
+|-------|---------|
+| `Cmd/Ctrl + P` | Quick Find (buscar páginas) |
+| `Cmd/Ctrl + E` | Abrir Assets |
+| `Z` | Abrir/cerrar Navigator |
+| `A` | Abrir/cerrar Add Elements |
+
+### Edición
+
+| Atajo | Función |
+|-------|---------|
+| `Cmd/Ctrl + C` | Copiar elemento |
+| `Cmd/Ctrl + V` | Pegar elemento |
+| `Cmd/Ctrl + D` | Duplicar elemento |
+| `Delete` | Eliminar elemento |
+| `Cmd/Ctrl + Z` | Deshacer |
+| `Cmd/Ctrl + S` | Guardar cambios |
+
+### Vista
+
+| Atajo | Función |
+|-------|---------|
+| `Cmd/Ctrl + +` | Zoom in |
+| `Cmd/Ctrl + -` | Zoom out |
+| `Cmd/Ctrl + 0` | Zoom 100% |
+| `1` | Desktop breakpoint |
+| `2` | Tablet breakpoint |
+| `3` | Mobile Landscape |
+| `4` | Mobile Portrait |
+
+## 3.8 Troubleshooting: Problemas Comunes
+
+### Problema 1: "No puedo seleccionar el elemento correcto"
+**Solución:** Use el **Navigator** en lugar de clickear en el lienzo
+
+### Problema 2: "Cambié un estilo y se cambió en toda la web"
+**Solución:** Estaba editando una clase global sin combo class. Deshaga (`Cmd+Z`) y añada combo class primero
+
+### Problema 3: "El elemento desapareció"
+**Solución:** 
+- Verifique que no tiene `Display: None`
+- Verifique que no está oculto en ese breakpoint específico
+- Busque en Navigator con el ícono de ojo tachado
+
+### Problema 4: "Los cambios no se ven en el sitio publicado"
+**Solución:** 
+- ¿Hizo clic en **Publish**?
+- Espere 30 segundos
+- Limpie cache del navegador (Cmd/Ctrl + Shift + R)
+
+## 3.9 Mejores Prácticas del Designer
+
+### ✅ HAGA ESTO:
+
+1. **Use el Navigator constantemente** para selección precisa
+2. **Guarde frecuentemente** (Cmd/Ctrl + S)
+3. **Verifique en todos los breakpoints** antes de publicar
+4. **Use componentes existentes** en lugar de crear desde cero
+5. **Añada combo classes** para variaciones de estilo
+6. **Use variables del sistema** para colores y espaciados
+7. **Use Preview** antes de publicar
+8. **Documente cambios importantes** en Comments
+
+### ❌ NO HAGA ESTO:
+
+1. **NO edite clases globales sin combo class**
+2. **NO publique sin verificar**
+3. **NO cree elementos desde cero con Add Elements básicos**
+4. **NO use colores hex directos** (siempre variables)
+5. **NO modifique componentes globales** sin consultar
+6. **NO elimine elementos sin verificar** su función
+7. **NO desenlace componentes** sin razón justificada
+8. **NO ignore warnings de Webflow**
+
+## 3.10 Resumen de Seguridad por Zona
+
+| Zona del Designer | Nivel de Riesgo | Qué Puede Hacer |
+|-------------------|-----------------|-----------------|
+| **Top Bar - Preview/Comments** | 🟢 Seguro | Use libremente |
+| **Top Bar - Publish** | 🔴 Alto | Solo después de verificar todo |
+| **Left Bar - Navigator** | 🟢 Seguro | Use para selección y duplicación |
+| **Left Bar - Components** | 🟡 Medio | Use componentes, no edite estructura |
+| **Left Bar - CMS** | 🟢 Seguro | Edite contenido libremente |
+| **Left Bar - Assets** | 🟢 Seguro | Suba y organice archivos |
+| **Canvas - Edición de Texto** | 🟢 Seguro | Edite contenido libremente |
+| **Right Bar - Settings Tab** | 🟢 Seguro | Configure enlaces y settings |
+| **Right Bar - Styles Tab** | 🔴 Alto | Solo con combo classes |
+
+---
+
+<Note>
+**Siguiente paso:** Ahora que domina el Designer, es hora de entender el sistema de diseño subyacente que hace que todo funcione consistentemente. Continúe al **[Módulo 4: Arquitectura de Diseño ("The System")](/modulo-4-the-system)**.
+</Note>
+
